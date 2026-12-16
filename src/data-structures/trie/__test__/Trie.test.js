@@ -91,4 +91,29 @@ describe('Trie', () => {
     expect(trie.doesWordExist('cap')).toBe(false);
     expect(trie.doesWordExist('call')).toBe(false);
   });
+
+  it('should handle non-BMP characters (emoji) correctly', () => {
+    const trie = new Trie();
+
+    // Test with emoji (supplementary Unicode characters)
+    trie.addWord('😀');
+    expect(trie.doesWordExist('😀')).toBe(true);
+
+    trie.deleteWord('😀');
+    expect(trie.doesWordExist('😀')).toBe(false);
+
+    // Test with multiple emoji
+    trie.addWord('👨‍👩‍👧‍👦');
+    expect(trie.doesWordExist('👨‍👩‍👧‍👦')).toBe(true);
+
+    trie.deleteWord('👨‍👩‍👧‍👦');
+    expect(trie.doesWordExist('👨‍👩‍👧‍👦')).toBe(false);
+
+    // Test with mixed BMP and non-BMP
+    trie.addWord('hello😀world');
+    expect(trie.doesWordExist('hello😀world')).toBe(true);
+
+    trie.deleteWord('hello😀world');
+    expect(trie.doesWordExist('hello😀world')).toBe(false);
+  });
 });
